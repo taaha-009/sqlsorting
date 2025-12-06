@@ -1,0 +1,38 @@
+CREATE TABLE IF NOT EXISTS DEPARTMENT (
+
+EMPLOYEE_ID TEXT,
+NAME TEXT,
+DEPARTMENT_ID TEXT,
+MANAGER_ID TEXT,
+SALARY REAL
+);
+
+INSERT INTO DEPARTMENT(EMPLOYEE_ID, NAME, DEPARTMENT_ID, MANAGER_ID, SALARY) VALUES
+('100', 'ZAM', '90', '100', 12000),
+('101', 'RO', '90', '100', 22000),
+('102', 'RAYNE', '90', '100', 23000),
+('103', 'ASH', '90', '100', 40000),
+('104', 'JADEN', '60', '102', 1000),
+('105', 'MARLOW', '60', '102', 50000),
+('106', 'FINIHN', '50', '103', 12000),
+('107', 'PINK', '60', '102', 13000),
+('108', 'SAM', '90', '100', 14000),
+('109', 'NICOLE', '40', '104', 1200),
+('110', 'AMY', '40', '104', 100);
+
+SELECT department_id AS "Department Code",
+COUNT(*) AS "No of Employees"
+FROM DEPARTMENT
+GROUP BY department_id;
+
+
+SELECT department_id AS "Department Code",
+SUM(salary) AS "TOTAL SALARY"
+FROM DEPARTMENT
+WHERE MANAGER_ID = '103'
+GROUP BY department_id;
+
+SELECT department_id, COUNT(*) AS "NO OF EMPLOYEES"
+FROM DEPARTMENT
+GROUP BY department_id
+HAVING COUNT(*) > 2;
